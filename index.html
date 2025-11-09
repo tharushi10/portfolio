@@ -1,0 +1,780 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tharushi Hansani — Portfolio</title>
+  <meta name="description" content="Portfolio of Tharushi Hansani — UI/UX & Graphic Designer, ICT Undergraduate, University of Colombo." />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Performance: prefer color theme -->
+  <meta name="theme-color" content="#11112C">
+</head>
+<body>
+  <source src="videos/bg-video.mp4" type="video/mp4">
+
+  <div class="bubble bubble1"></div>
+  <div class="bubble bubble2"></div>
+  <div class="bubble bubble3"></div>
+  <div class="bubble bubble4"></div>
+  <div class="bubble bubble5"></div>
+  
+  <div class="site">
+
+    <!-- Header: logo + top-right profile photo -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#home">Portfolio</a>
+
+        <!-- small profile image in top corner (place your image file in project root as 'tharushi.jpg') -->
+        <!-- Mobile nav toggle -->
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">☰</button>
+
+        <nav id="primary-nav" class="nav">
+          <ul class="nav-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+<!-- HOME / HERO -->
+<main>
+  <section id="home" class="hero">
+     <video autoplay muted loop playsinline id="bg-video">
+    <source src="background.mp4" type="video/mp4">
+  </video>
+    <div class="container hero-grid" style="display: flex; align-items: center; gap: 100px;">
+      
+      <!-- Left: Hero Content -->
+      <div class="hero-content">
+        <br><br><br>
+        <p class="eyebrow"><b>Welcome!</b></p>
+        <h1 class="hero-title">I’m <strong>Tharushi Hansani</strong></h1>
+        <p class="hero-sub"><span id="auto-type"></span></p> <!-- Auto-typing text -->
+        <p class="hero-lead">
+          I am an undergraduate student pursuing a Bachelor of ICT degree with a strong passion for UI/UX.
+        </p>
+
+        <!-- Social Icons (below text, above buttons) -->
+        <!-- Social Icons -->
+<div class="hero-socials">
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=thansani81@gmail.com" target="_blank" class="social-btn">
+    <i class="fas fa-envelope"></i>
+</a>
+
+
+  <a href="https://www.linkedin.com/in/tharushi-hansani-5951b7375" target="_blank" class="social-btn">
+    <i class="fab fa-linkedin-in"></i>
+  </a>
+  <a href="https://github.com/tharushi10" target="_blank" class="social-btn">
+    <i class="fab fa-github"></i>
+</a>
+
+</div>
+
+
+        <!-- Buttons -->
+        <div class="hero-ctas">
+          <a class="btn primary" href="#projects">Latest Project</a>
+          <a class="btn ghost" href="Tharushi_Hansani CV.pdf" download>Download CV</a>
+        </div>
+      </div>
+
+      <!-- Right: Circle Photo with Spinning Ring -->
+      <div class="hero-card" aria-hidden="true" 
+           style="position: relative; display: flex; justify-content: center; align-items: center;">
+
+        <!-- Spinning Ring -->
+        <div style="position: absolute; width: 330px; height: 330px; border-radius: 50%;
+                    background: conic-gradient(#81D4FA, #0A1F44,#81D4FA);
+                    animation: spin 4s linear infinite; z-index: 0;">
+        </div>
+
+        <!-- Profile Image -->
+        <img src="Tharushi.jpg" alt="Tharushi Hansani" 
+             style="width: 300px; height: 300px; object-fit: cover; border-radius: 50%;
+                    border: 2px solid #ffff; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 1;">
+      </div>
+
+      <!-- Animation -->
+      <style>
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      </style>
+    </div>
+  </section>
+</main>
+
+<!-- JavaScript for auto-typing effect -->
+<script>
+  const words = ["UI / UX Designer", "Graphic Designer"];
+  let i = 0;
+  const element = document.getElementById("auto-type");
+
+  function typeWriter(word, index) {
+    if (index < word.length) {
+      element.innerHTML += word.charAt(index);
+      setTimeout(() => typeWriter(word, index + 1), 150);
+    } else {
+      setTimeout(() => eraseWord(word), 1000);
+    }
+  }
+
+  function eraseWord(word) {
+    if (word.length > 0) {
+      element.innerHTML = word.substring(0, word.length - 1);
+      setTimeout(() => eraseWord(element.innerHTML), 100);
+    } else {
+      i = (i + 1) % words.length;
+      typeWriter(words[i], 0);
+    }
+  }
+
+  // Start typing
+  typeWriter(words[i], 0);
+</script>
+
+<!-- CSS for blinking cursor -->
+<style>
+  #auto-type::after {
+    content: '|';
+    animation: blink 5s infinite;
+  }
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+</style>
+
+
+<br><br><br><br>
+
+
+      <!-- ABOUT -->
+      <section id="about" class="section about">
+    <div class="container" style="display: flex; align-items: center; gap: 40px;">
+        
+        <!-- Left: Circle Photo -->
+        <!-- Left: Circle Photo -->
+<div class="about-photo" style="flex-shrink: 0; margin-top: 3cm;">
+    <img src="Tharushi.jpg" alt="Tharushi Hansani"
+         style="width: 300px; height: 300px; object-fit: cover; border-radius: 50%; border: 4px solid #00BFFF; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+</div>
+
+
+       <!-- Right: About Me Text -->
+<div class="about-text" style="flex: 1;">
+
+     <h1 style="text-align:left; margin-left:2.4cm;">
+  About <span style="color:#00BFFF;">Me</span>
+</h1>
+
+  <br><br>
+  <p class="muted" style="text-align: left;">
+    Name: <b>Tharushi Hansani</b><br>
+    Profile:<b>UI/UX Designer & Graphic Designer</b><br>
+    Location:<b>Matara,Sri Lanka</b><br>
+    
+    <br>
+    <b>Education</b><br>
+    Undergraduate at <b>University of Colombo, Faculty of Technology </b>(2023 - 2027)<br>
+    School:Mahinda Rajapaksha College, Matara (2019 - 2021 AL)<br>
+    Completed O/L and A/L;  followed Bio system Technology Stream for A/L.<br>
+          -Information and Communication Technology -A<br>
+          -Science For Technology                   -A<br>
+          -Bio System Technology                   -B<br>
+            
+    <br>
+    <br>
+    I am a passionate UI/UX and graphic designer with a passion for creating 
+    user-friendly interfaces and meaningful digital experiences.
+    I love combining creativity with creativity with problem solving to create visually appealing 
+    and highly functional solutions.
+    My goal is to create designs that not only look good but also improve usability, 
+    accessibility, and user satisfaction.
+    I am always eager to learn, explore new design trends, and integrate 
+    innovative ideas into my work.
+
+  </p>
+</div>
+</section>
+
+
+           
+        
+
+   <!--my services section-->       
+
+      <section id="services" class="section services">
+  <div class="container">
+    <div class="section-header">
+     <h1 style="text-align:center;">
+    My <span style="color:#00BFFF;">Services</span>
+  </h1><br><br>
+      <p class="muted"><b>UI / UX, Graphic design and related services.</b></p>
+    </div>
+    <br>
+
+    <!-- Filters -->
+    <div class="filters" role="tablist" aria-label="Service filters" style="text-align:center; margin-bottom: 20px;">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="uiux" aria-pressed="false">UI/UX</button>
+      <button class="filter-btn" data-filter="graphic" aria-pressed="false">Graphic</button>
+    </div>
+
+    <!-- Services Grid (Vertical) -->
+    <div class="gallery services-grid" id="services-grid">
+      <!-- service cards -->
+      <article class="service-card" data-category="uiux" tabindex="0">
+        <h3>UI / UX Design</h3>
+        <p class="muted">Wireframes, prototypes using Figma.</p>
+      </article>
+
+      <article class="service-card" data-category="graphic" tabindex="0">
+        <h3>Graphic Design</h3>
+        <p class="muted">Posters, Logo Design, Banners using Canva, Abode Illustrator & Adobe Photoshop.</p>
+      </article>
+
+      <article class="service-card" data-category="uiux" tabindex="0">
+        <h3>Prototyping (Figma)</h3>
+        <p class="muted">Interactive prototypes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<br><br>
+<!-- SKILLS -->
+ <h1 style="text-align:center;">
+    My <span style="color:#00BFFF;">Skills</span>
+  </h1>
+<section id="skills" class="section skills">
+  <div class="container" 
+       style="border: 1px solid #00BFFF; padding: 40px; border-radius: 15px; margin: 40px auto; max-width: 1200px;">
+ 
+    <!-- Section Header -->
+    <div class="section-header">
+      <h2 class="muted"><u>Technical Skills</u></h2>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="skills-grid">
+      <div class="skill card">
+        <div class="skill-head"><span>UI/UX</span><span class="level">90%</span></div>
+        <div class="progress"><div class="progress-bar" data-level="90" aria-hidden="true"></div></div>
+      </div>
+
+      <div class="skill card">
+        <div class="skill-head"><span>HTML</span><span class="level">90%</span></div>
+        <div class="progress"><div class="progress-bar" data-level="90" aria-hidden="true"></div></div>
+      </div>
+
+      <div class="skill card">
+        <div class="skill-head"><span>CSS</span><span class="level">85%</span></div>
+        <div class="progress"><div class="progress-bar" data-level="85" aria-hidden="true"></div></div>
+      </div>
+
+      <div class="skill card">
+        <div class="skill-head"><span>Graphic Design</span><span class="level">85%</span></div>
+        <div class="progress"><div class="progress-bar" data-level="85" aria-hidden="true"></div></div>
+      </div>
+
+      <div class="skill card">
+        <div class="skill-head"><span>JavaScript</span><span class="level">80%</span></div>
+        <div class="progress"><div class="progress-bar" data-level="80" aria-hidden="true"></div></div>
+      </div>
+
+      <div class="skill card">
+        <div class="skill-head"><span>MySQL / Python</span><span class="level">75%</span></div>
+        <div class="progress"><div class="progress-bar" data-level="75" aria-hidden="true"></div></div>
+      </div>
+    </div>
+
+    
+    </div>
+  </div>
+</section>
+
+     <!-- PROJECTS -->
+<section id="projects" class="section projects">
+  <div class="container">
+    <div class="section-header">
+       <h1 style="text-align:center;">
+         Latest <span style="color:#00BFFF;">Projects</span>
+       </h1><br>
+    </div>
+
+    <div class="gallery projects-grid" style="display: flex; gap: 20px; flex-wrap: wrap;">
+
+
+
+
+      <!-- Project 1: Pizza Mart App -->
+<article class="project-card" tabindex="0"
+  data-description="A user-friendly mobile app for ordering and enjoying delicious pizzas, designed with an intuitive UI/UX to make browsing, customizing, and tracking orders simple and enjoyable."
+  style="position: relative; cursor: pointer; flex: 1 1 30%; overflow: hidden; border-radius: 10px;">
+  
+  <img src="Pizza mart.jpg" alt="Pizza Mart App" loading="lazy" style="width:100%; display:block;">
+  
+  <div class="overlay" style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: rgba(10, 31, 68, 0.95);
+    opacity: 0;
+    transition: opacity 0.3s;
+  ">
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+      A user-friendly mobile app for ordering and enjoying delicious pizzas, designed with an intuitive UI/UX.
+    </p>
+
+    <!-- Added "Open Figma" button -->
+    <a href="https://www.figma.com/proto/fptoY8gQyuazeRKUXOeSrz/pizza-mart?t=eR6tRh8Hch3FP5Nb-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&node-id=104-242&starting-point-node-id=1%3A2"
+       target="_blank"
+       style="
+         color: #00b4d8;
+         background-color: #fff;
+         padding: 10px 16px;
+         border-radius: 6px;
+         font-weight: bold;
+         text-decoration: none;
+         transition: all 0.3s ease;
+       "
+       onmouseover="this.style.backgroundColor='#00b4d8'; this.style.color='#fff';"
+       onmouseout="this.style.backgroundColor='#fff'; this.style.color='#00b4d8';">
+      Open Figma
+    </a>
+  </div>
+
+  <div class="project-body">
+    <p class="muted">Pizza Mart mobile app design using Figma.</p>
+  </div>
+</article>
+
+<script>
+  // Overlay fade-in on hover
+  const cards = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const overlay = card.querySelector('.overlay');
+    card.addEventListener('mouseenter', () => overlay.style.opacity = '1');
+    card.addEventListener('mouseleave', () => overlay.style.opacity = '0');
+  });
+</script>
+
+
+
+<!-- Project 2: E-Commerce -->
+<article class="project-card" tabindex="0"
+  data-description="An effective e-commerce mobile app design prioritizes user-friendly navigation, intuitive product discovery, and seamless checkout experiences. Visual hierarchy and minimalist layouts help highlight promotions and product details without overwhelming the user."
+  style="position: relative; cursor: pointer; flex: 1 1 30%; overflow: hidden; border-radius: 10px;">
+  
+  <img src="e commerce app.jpg" alt="Pizza Mart App" loading="lazy" style="width:100%; display:block;">
+  
+  <div class="overlay" style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: rgba(10, 31, 68, 0.95);
+    opacity: 0;
+    transition: opacity 0.3s;
+  ">
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+      An effective e-commerce mobile app design prioritizes user-friendly navigation, intuitive product discovery, and seamless checkout experiences.
+    </p>
+
+    <!-- Added "Open Figma" button -->
+    <a href="https://www.figma.com/proto/MGlzrqKwdEMhS96YonZdwd/E-commerce-app-01?t=ovwGVnn2q12CtCkr-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&node-id=9-88&starting-point-node-id=9%3A88"
+       target="_blank"
+       style="
+         color: #00b4d8;
+         background-color: #fff;
+         padding: 10px 16px;
+         border-radius: 6px;
+         font-weight: bold;
+         text-decoration: none;
+         transition: all 0.3s ease;
+       "
+       onmouseover="this.style.backgroundColor='#00b4d8'; this.style.color='#fff';"
+       onmouseout="this.style.backgroundColor='#fff'; this.style.color='#00b4d8';">
+      Open Figma
+    </a>
+  </div>
+
+  <div class="project-body">
+    <p class="muted">E-Commerce mobile app design using Figma.</p>
+  </div>
+</article>
+
+<script>
+  // Overlay fade-in on hover
+  const card = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const overlay = card.querySelector('.overlay');
+    card.addEventListener('mouseenter', () => overlay.style.opacity = '1');
+    card.addEventListener('mouseleave', () => overlay.style.opacity = '0');
+  });
+</script>
+
+
+
+
+<!-- Project 2: Coffee -->
+<article class="project-card" tabindex="0"
+  data-description="The Coffee Shop Website is a modern, responsive web design created to showcase a café’s brand, menu, and cozy atmosphere."
+  style="position: relative; cursor: pointer; flex: 1 1 30%; overflow: hidden; border-radius: 10px;">
+  
+  <img src="coffee.jpg" alt="Pizza Mart App" loading="lazy" style="width:100%; display:block;">
+  
+  <div class="overlay" style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: rgba(10, 31, 68, 0.95);
+    opacity: 0;
+    transition: opacity 0.3s;
+  ">
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+     The Coffee Shop Website is a modern, responsive web design created to showcase a café’s brand, menu, and cozy atmosphere
+    </p>
+
+    <!-- Added "Open Figma" button -->
+    <a href="https://www.figma.com/design/WhJgeFcN0Fn1qBIuFg9Mit/coffee-web-site?node-id=0-1&t=0x3AyYC9d6meiPH1-1"
+       target="_blank"
+       style="
+         color: #00b4d8;
+         background-color: #fff;
+         padding: 10px 16px;
+         border-radius: 6px;
+         font-weight: bold;
+         text-decoration: none;
+         transition: all 0.3s ease;
+       "
+       onmouseover="this.style.backgroundColor='#00b4d8'; this.style.color='#fff';"
+       onmouseout="this.style.backgroundColor='#fff'; this.style.color='#00b4d8';">
+      Open Figma
+    </a>
+  </div>
+
+  <div class="project-body">
+    <p class="muted">Coffee Shop web site design using Figma.</p>
+  </div>
+</article>
+
+<script>
+  // Overlay fade-in on hover
+  const card2 = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const overlay = card.querySelector('.overlay');
+    card.addEventListener('mouseenter', () => overlay.style.opacity = '1');
+    card.addEventListener('mouseleave', () => overlay.style.opacity = '0');
+  });
+</script>
+
+
+
+
+
+<!-- Project 4: portfolio -->
+<article class="project-card" tabindex="0"
+  data-description="The Portfolio Website Design is a clean and modern personal website created to showcase professional skills, projects, and achievements. It follows a minimalist layout that highlights the designer’s profile while maintaining a strong visual balance through the use of bold typography, clear navigation, and a consistent color palette."
+  style="position: relative; cursor: pointer; flex: 1 1 30%; overflow: hidden; border-radius: 10px;">
+  
+  <img src="portfolio.jpg" alt="Pizza Mart App" loading="lazy" style="width:100%; display:block;">
+  
+  <div class="overlay" style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: rgba(10, 31, 68, 0.95);
+    opacity: 0;
+    transition: opacity 0.3s;
+  ">
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+      The Portfolio Website Design is a clean and modern personal website created to showcase professional skills, projects, and achievements. It follows a minimalist layout that highlights the designer’s profile while maintaining a strong visual balance through the use of bold typography, clear navigation, and a consistent color palette.
+    </p>
+
+    <!-- Added "Open Figma" button -->
+    <a href="https://www.figma.com/design/wqykxx7VY9EaLW4UJ1KMti/Portfolio-2?node-id=19-82&t=0x3AyYC9d6meiPH1-1"
+       target="_blank"
+       style="
+         color: #00b4d8;
+         background-color: #fff;
+         padding: 10px 16px;
+         border-radius: 6px;
+         font-weight: bold;
+         text-decoration: none;
+         transition: all 0.3s ease;
+       "
+       onmouseover="this.style.backgroundColor='#00b4d8'; this.style.color='#fff';"
+       onmouseout="this.style.backgroundColor='#fff'; this.style.color='#00b4d8';">
+      Open Figma
+    </a>
+  </div>
+
+  <div class="project-body">
+    <p class="muted">Portfolio design using Figma.</p>
+  </div>
+</article>
+
+<script>
+  // Overlay fade-in on hover
+  const card3 = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const overlay = card.querySelector('.overlay');
+    card.addEventListener('mouseenter', () => overlay.style.opacity = '1');
+    card.addEventListener('mouseleave', () => overlay.style.opacity = '0');
+  });
+</script>
+
+
+<!-- Project 5 : Travelling App -->
+      <article class="project-card" tabindex="0"
+  data-description="Created an intuitive hotel search and finding app prototype in Figma, focusing on usability, visual consistency, and accessibility."
+  style="position: relative; cursor: pointer; flex: 1 1 30%; overflow: hidden; border-radius: 10px;">
+  
+  <img src="travelling app.jpg" alt="Pizza Mart App" loading="lazy" style="width:100%; display:block;">
+  
+  <div class="overlay" style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: rgba(10, 31, 68, 0.95);
+    opacity: 0;
+    transition: opacity 0.3s;
+  ">
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+      An effective e-commerce mobile app design prioritizes user-friendly navigation, intuitive product discovery, and seamless checkout experiences.
+    </p>
+
+    <!-- Added "Open Figma" button -->
+    <a href="https://www.figma.com/proto/mV3Oy4bGwQuSf35UYOYLJ2/Hotel-finder-app?node-id=1-2&starting-point-node-id=12%3A13&t=vwWMlfF4KSfg9zW8-1"
+       target="_blank"
+       style="
+         color: #00b4d8;
+         background-color: #fff;
+         padding: 10px 16px;
+         border-radius: 6px;
+         font-weight: bold;
+         text-decoration: none;
+         transition: all 0.3s ease;
+       "
+       onmouseover="this.style.backgroundColor='#00b4d8'; this.style.color='#fff';"
+       onmouseout="this.style.backgroundColor='#fff'; this.style.color='#00b4d8';">
+      Open Figma
+    </a>
+  </div>
+
+  <div class="project-body">
+    <p class="muted">Hotel Finding mobile app design using Figma.</p>
+  </div>
+</article>
+
+<script>
+  // Overlay fade-in on hover
+  const card1 = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const overlay = card.querySelector('.overlay');
+    card.addEventListener('mouseenter', () => overlay.style.opacity = '1');
+    card.addEventListener('mouseleave', () => overlay.style.opacity = '0');
+  });
+</script>
+
+
+<!-- Project 6: Travel web-->
+<article class="project-card" tabindex="0"
+  data-description="Created an intuitive Travelling web site landing in Figma, focusing on usability, visual consistency, and accessibility."
+  style="position: relative; cursor: pointer; flex: 1 1 30%; overflow: hidden; border-radius: 10px;">
+  
+  <img src="travel web.jpg" alt="Pizza Mart App" loading="lazy" style="width:100%; display:block;">
+  
+  <div class="overlay" style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: rgba(10, 31, 68, 0.95);
+    opacity: 0;
+    transition: opacity 0.3s;
+  ">
+    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 1rem;">
+      Created an intuitive Travelling web site landing page in Figma, focusing on usability, visual consistency, and accessibility.
+    </p>
+
+    <!-- Added "Open Figma" button -->
+    <a href="https://www.figma.com/design/A5YHgQiZvM0PkPTnuDpozg/Untitled?node-id=0-1&t=2Ypywi3hFRnOL4Z1-1"
+       target="_blank"
+       style="
+         color: #00b4d8;
+         background-color: #fff;
+         padding: 10px 16px;
+         border-radius: 6px;
+         font-weight: bold;
+         text-decoration: none;
+         transition: all 0.3s ease;
+       "
+       onmouseover="this.style.backgroundColor='#00b4d8'; this.style.color='#fff';"
+       onmouseout="this.style.backgroundColor='#fff'; this.style.color='#00b4d8';">
+      Open Figma
+    </a>
+  </div>
+
+  <div class="project-body">
+    <p class="muted">Travelling web site landing page design using Figma.</p>
+  </div>
+</article>
+
+<script>
+  // Overlay fade-in on hover
+  const card4 = document.querySelectorAll('.project-card');
+  cards.forEach(card => {
+    const overlay = card.querySelector('.overlay');
+    card.addEventListener('mouseenter', () => overlay.style.opacity = '1');
+    card.addEventListener('mouseleave', () => overlay.style.opacity = '0');
+  });
+</script>
+
+
+<!-- JavaScript -->
+<script>
+  const projectCards = document.querySelectorAll('.project-card');
+
+  projectCards.forEach(card => {
+    const overlay = card.querySelector('.overlay');
+    const overlayText = overlay.querySelector('p');
+    card.addEventListener('click', () => {
+      // Toggle blur effect
+      const isActive = overlay.style.opacity === '1';
+      projectCards.forEach(c => {
+        c.querySelector('.overlay').style.opacity = '0';
+        c.querySelector('img').style.filter = 'none';
+      });
+      if(!isActive){
+        overlayText.textContent = card.getAttribute('data-description');
+        overlay.style.opacity = '1';
+        card.querySelector('img').style.filter = 'blur(4px)';
+      } else {
+        overlay.style.opacity = '0';
+        card.querySelector('img').style.filter = 'none';
+      }
+    });
+  });
+</script>
+
+
+     <!-- CONTACT --> 
+<section id="contact" class="section contact" 
+  style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:75vh; text-align:center;">
+
+  <div class="container" style="width:100%; max-width:900px; padding:10px;">
+
+    <div class="section-header"> 
+  <h1 style="text-align:center;">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    Contact <span style="color:#00BFFF;">Me</span>
+  </h1>
+</div>
+
+
+  
+     
+<!-- CONTACT -->
+
+    <div class="contact-grid">
+      <!-- Address -->
+      <div class="contact-card">
+        <div class="icon">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <h3>Address</h3>
+        <p>Matara, Sri Lanka</p>
+      </div>
+
+      <!-- Call -->
+      <div class="contact-card">
+        <div class="icon">
+          <i class="fa-solid fa-phone"></i>
+        </div>
+        <h3>Call Me</h3>
+        <p>+94 743413737</p>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-card">
+        <div class="icon">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h3>Email Me</h3>
+        <p>thansani81@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+   <!-- FOOTER -->
+<footer class="site-footer" style="width: 100%; display: flex; justify-content: center; align-items: center; padding: 20px 0;">
+  <p style="margin: 0; text-align: center;">© 2025 Portfolio created by Tharushi Hansani.</p>
+</footer>
+
+
+  <!-- JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>
